@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3>Student Portal</h3>
+{% if row %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Hello, {{ row['name'] }}</h5>
+      <p class="mb-1"><strong>Subject:</strong> {{ row['subject'] }}</p>
+      <p class="mb-1"><strong>Score:</strong> {{ row['score'] }} / {{ row['max_score'] }}</p>
+      {% if row['remarks'] %}<p class="mb-0"><strong>Remarks:</strong> {{ row['remarks'] }}</p>{% endif %}
+      {% if row['emailed_at'] %}<p class="text-muted mt-2"><small>Emailed at: {{ row['emailed_at'] }}</small></p>{% endif %}
+    </div>
+  </div>
+  <a class="btn btn-outline-primary mt-3" href="/portal">Back</a>
+{% else %}
+  <p>Enter your email to receive a secure link to view your score.</p>
+  <form method="post" action="/portal/request" class="row g-2">
+    <div class="col-md-8">
+      <input class="form-control" type="email" name="email" placeholder="your.name@school.edu" required>
+    </div>
+    <div class="col-md-4 d-grid">
+      <button class="btn btn-primary" type="submit">Send me my link</button>
+    </div>
+  </form>
+{% endif %}
+{% endblock %}

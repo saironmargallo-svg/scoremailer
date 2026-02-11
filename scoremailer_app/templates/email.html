@@ -1,0 +1,13 @@
+<div style="font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:#111">
+  <h2 style="margin:0 0 12px 0;">{{ app_title }}</h2>
+  <p>Hi {{ name }},</p>
+  <p>Here is your score for <strong>{{ subject }}</strong>:</p>
+  <p style="font-size:18px"><strong>{{ score }} / {{ max_score }}</strong></p>
+  {% if remarks %}<p><em>{{ remarks }}</em></p>{% endif %}
+  <p>For details, open your secure link:</p>
+  <p>
+    <a href="{{ portal_link }}" style="background:#0d6efd;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block">View your score</a>
+  </p>
+  <hr>
+  <p style="font-size:12px;color:#666">Sent by {{ app_title }}. If you didn't expect this email, you can ignore it.</p>
+</div>

@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3>Sending complete</h3>
+<p><strong>Sent:</strong> {{ sent }}</p>
+{% if errors and errors|length %}
+  <div class="alert alert-warning">
+    <p><strong>Errors ({{ errors|length }}):</strong></p>
+    <ul>
+      {% for email, err in errors %}
+      <li><code>{{ email }}</code>: {{ err }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+<a class="btn btn-primary" href="/">Back</a>
+{% endblock %}

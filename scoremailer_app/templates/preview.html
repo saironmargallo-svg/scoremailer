@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3>Preview</h3>
+{% if records %}
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered">
+      <thead>
+        <tr>
+          {% for c in columns %}<th>{{ c }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          {% for c in columns %}<td>{{ r[c] }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form action="/send-emails" method="post">
+    <button class="btn btn-success">Send individualized emails</button>
+  </form>
+{% else %}
+  <p>No records loaded.</p>
+{% endif %}
+{% endblock %}

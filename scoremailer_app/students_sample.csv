@@ -1,0 +1,4 @@
+student_id,name,email,subject,score,max_score,remarks
+2025-001,Anne Cruz,anne.cruz@example.com,Economics 101 Quiz 1,18,20,Great work!
+2025-002,Juan Dela Cruz,juan.dc@example.com,Economics 101 Quiz 1,15,20,Review chapter 2.
+2025-003,Maria Santos,maria.santos@example.com,Economics 101 Quiz 1,12,20,Please check items 5 and 7.
